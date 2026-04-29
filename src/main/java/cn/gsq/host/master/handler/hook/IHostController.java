@@ -14,7 +14,7 @@ import java.util.List;
  **/
 public interface IHostController {
 
-    List<Host> load();
+    List<? extends Host> load();
 
     Host create(String hostname, String data);
 
