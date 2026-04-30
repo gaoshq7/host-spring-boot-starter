@@ -46,7 +46,7 @@ public class SLoginHandler extends SAbstractHandler {
             debug(StrUtil.format("{}主机收到登录结果：{}", Constant.HOSTNAME, msg.getData()));
             LoginDTO loginDTO = JSONUtil.toBean(msg.getData(), LoginDTO.class);
             ILoginProvider provider = getLoginProvider();
-            provider.result(loginDTO.getData());
+            provider.result(msg.getData());
             if (loginDTO.isAuth()) {
                 debug(StrUtil.format("{}主机登录成功。", Constant.HOSTNAME));
             } else {
